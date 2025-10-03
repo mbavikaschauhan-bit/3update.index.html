@@ -2670,10 +2670,6 @@
         </div>
     </div>
 
-    <!-- Utilities Floating Buttons -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2">
-        <button id="set-supabase-keys" class="px-3 py-2 rounded-md text-xs" style="background-color: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);">Set Supabase Keys</button>
-    </div>
 
     <!-- Confirmation Modal -->
     <div id="confirmation-modal" class="modal-overlay hidden">
@@ -12926,8 +12922,6 @@
         }, 100);
 
         // --- SUPABASE CONTROLS ---
-        const setKeysBtn = document.getElementById('set-supabase-keys');
-
         // Supabase client and datastore
         let sbClient = null;
         const initSupabase = () => {
@@ -13124,16 +13118,6 @@
             renderStatement();
         });
         
-        setKeysBtn?.addEventListener('click', async () => {
-            const url = prompt('Enter SUPABASE_URL');
-            if (!url) return;
-            const key = prompt('Enter SUPABASE_ANON_KEY');
-            if (!key) return;
-            localStorage.setItem('SUPABASE_URL', url);
-            localStorage.setItem('SUPABASE_ANON_KEY', key);
-            initSupabase();
-            showToast('Supabase keys saved. Data will sync on next actions.', 'success');
-        });
 
         // --- CHALLENGE MODAL LOGIC ---
         const challengeModal = document.getElementById('challenge-modal');
